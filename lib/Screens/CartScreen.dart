@@ -1,13 +1,9 @@
 import 'package:bijoux/Screens/CheckoutScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-
 class CartScreen extends StatefulWidget {
   final List<Map<String, dynamic>> cartList;
-
   const CartScreen({super.key, required this.cartList});
-
   @override
   State<CartScreen> createState() => _CartScreenState();
 }
@@ -201,8 +197,7 @@ class _CartScreenState extends State<CartScreen> {
       MaterialPageRoute(
         builder: (context) => CheckoutScreen(
           selectedProducts: widget.cartList
-              .asMap()
-              .entries
+              .asMap().entries
               .where((entry) => selectedItems[entry.key])
               .map((entry) => {
                     'name': entry.value['name'],
